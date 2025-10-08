@@ -1,3 +1,8 @@
+# Data source to get available AZs in the current region
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
 # VPC
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
@@ -18,12 +23,12 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-# Public Subnets
+# Public Subnets (dynamically created based on subnet_count)
 resource "aws_subnet" "public" {
-  count                   = length(var.public_subnet_cidrs)
+  count                   = var.subnet_count
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = var.public_subnet_cidrs[count.index]
-  availability_zone       = var.availability_zones[count.index]
+  cidr_block              = cidrsubnet(var.vpc_cidr, 8, var.public_subnet_offset + count.index)
+  availability_zone       = data.aws_availability_zones.available.names[count.index % length(data.aws_availability_zones.available.names)]
   map_public_ip_on_launch = true
 
   tags = {
@@ -31,12 +36,12 @@ resource "aws_subnet" "public" {
   }
 }
 
-# Private Subnets
+# Private Subnets (dynamically created based on subnet_count)
 resource "aws_subnet" "private" {
-  count             = length(var.private_subnet_cidrs)
+  count             = var.subnet_count
   vpc_id            = aws_vpc.main.id
-  cidr_block        = var.private_subnet_cidrs[count.index]
-  availability_zone = var.availability_zones[count.index]
+  cidr_block        = cidrsubnet(var.vpc_cidr, 8, var.private_subnet_offset + count.index)
+  availability_zone = data.aws_availability_zones.available.names[count.index % length(data.aws_availability_zones.available.names)]
 
   tags = {
     Name = "${var.vpc_name}-private-subnet-${count.index + 1}"
@@ -70,14 +75,14 @@ resource "aws_route" "public_internet_access" {
 
 # Public Route Table Association
 resource "aws_route_table_association" "public" {
-  count          = length(aws_subnet.public)
+  count          = var.subnet_count
   subnet_id      = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
 }
 
 # Private Route Table Association
 resource "aws_route_table_association" "private" {
-  count          = length(aws_subnet.private)
+  count          = var.subnet_count
   subnet_id      = aws_subnet.private[count.index].id
   route_table_id = aws_route_table.private.id
 }
