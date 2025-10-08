@@ -25,7 +25,7 @@ variable "subnet_count" {
   description = "Number of subnets to create in each category (public/private)"
   type        = number
   default     = 3
-  
+
   validation {
     condition     = var.subnet_count > 0 && var.subnet_count <= 10
     error_message = "Subnet count must be between 1 and 10."
