@@ -41,5 +41,5 @@ variable "public_subnet_offset" {
 variable "private_subnet_offset" {
   description = "Starting offset for private subnet CIDR blocks (default: 11)"
   type        = number
-  default     = 51
+  default     = 11
 }
