@@ -13,3 +13,6 @@ This repository contains Terraform configurations for AWS networking infrastruct
 - **Route Table Associations** for all subnets
 
 terraform init
+
+terraform fmt -recursive
+terraform validate
