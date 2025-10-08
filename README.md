@@ -11,3 +11,5 @@ This repository contains Terraform configurations for AWS networking infrastruct
 - **Public Route Table** with route to Internet Gateway
 - **Private Route Table** for private subnets
 - **Route Table Associations** for all subnets
+
+terraform init
