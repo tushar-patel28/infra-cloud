@@ -43,3 +43,22 @@ variable "private_subnet_offset" {
   type        = number
   default     = 11
 }
+
+# EC2 Instance Configuration
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t2.micro"
+}
+
+variable "key_pair_name" {
+  description = "Name of the EC2 key pair for SSH access"
+  type        = string
+}
+
+# Application Configuration
+variable "application_port" {
+  description = "Port on which the application runs"
+  type        = number
+  default     = 8080
+}
