@@ -73,3 +73,57 @@ output "subnet_count" {
   description = "Number of subnets created (public and private each)"
   value       = var.subnet_count
 }
+
+# Security Group Outputs
+output "application_security_group_id" {
+  description = "ID of the application security group"
+  value       = aws_security_group.application.id
+}
+
+output "application_security_group_name" {
+  description = "Name of the application security group"
+  value       = aws_security_group.application.name
+}
+
+# EC2 Instance Outputs
+output "ec2_instance_id" {
+  description = "ID of the EC2 instance"
+  value       = aws_instance.web_app.id
+}
+
+output "ec2_instance_public_ip" {
+  description = "Public IP address of the EC2 instance"
+  value       = aws_instance.web_app.public_ip
+}
+
+output "ec2_instance_public_dns" {
+  description = "Public DNS name of the EC2 instance"
+  value       = aws_instance.web_app.public_dns
+}
+
+output "ec2_instance_private_ip" {
+  description = "Private IP address of the EC2 instance"
+  value       = aws_instance.web_app.private_ip
+}
+
+# AMI Information
+output "ami_id" {
+  description = "AMI ID used for the EC2 instance"
+  value       = data.aws_ami.webapp.id
+}
+
+output "ami_name" {
+  description = "Name of the AMI used"
+  value       = data.aws_ami.webapp.name
+}
+
+# Application Access Information
+output "application_url" {
+  description = "URL to access the application"
+  value       = "http://${aws_instance.web_app.public_ip}:${var.application_port}"
+}
+
+output "ssh_command" {
+  description = "SSH command to connect to the instance"
+  value       = "ssh -i ~/.ssh/${var.key_pair_name}.pem ubuntu@${aws_instance.web_app.public_ip}"
+}
