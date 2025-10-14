@@ -6,7 +6,7 @@ data "aws_availability_zones" "available" {
 # Data source to get the latest custom AMI
 data "aws_ami" "webapp" {
   most_recent = true
-  owners      = ["self"]
+  owners      = [var.aws_profile == "demo" ? var.ami_owner_id : "self"]
 
   filter {
     name   = "name"
