@@ -85,6 +85,16 @@ output "application_security_group_name" {
   value       = aws_security_group.application.name
 }
 
+output "database_security_group_id" {
+  description = "ID of the database security group"
+  value       = aws_security_group.database.id
+}
+
+output "database_security_group_name" {
+  description = "Name of the database security group"
+  value       = aws_security_group.database.name
+}
+
 # EC2 Instance Outputs
 output "ec2_instance_id" {
   description = "ID of the EC2 instance"
@@ -126,4 +136,47 @@ output "application_url" {
 output "ssh_command" {
   description = "SSH command to connect to the instance"
   value       = "ssh -i ~/.ssh/${var.key_pair_name}.pem ubuntu@${aws_instance.web_app.public_ip}"
+}
+
+# RDS Outputs
+output "rds_endpoint" {
+  description = "RDS instance endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "rds_address" {
+  description = "RDS instance hostname"
+  value       = aws_db_instance.main.address
+}
+
+output "rds_port" {
+  description = "RDS instance port"
+  value       = aws_db_instance.main.port
+}
+
+output "rds_database_name" {
+  description = "Name of the database"
+  value       = aws_db_instance.main.db_name
+}
+
+# S3 Bucket Outputs
+output "s3_bucket_name" {
+  description = "Name of the S3 bucket for image storage"
+  value       = aws_s3_bucket.webapp_images.id
+}
+
+output "s3_bucket_arn" {
+  description = "ARN of the S3 bucket"
+  value       = aws_s3_bucket.webapp_images.arn
+}
+
+# IAM Outputs
+output "ec2_iam_role_name" {
+  description = "Name of the IAM role attached to EC2"
+  value       = aws_iam_role.ec2_s3_access.name
+}
+
+output "ec2_iam_role_arn" {
+  description = "ARN of the IAM role attached to EC2"
+  value       = aws_iam_role.ec2_s3_access.arn
 }
