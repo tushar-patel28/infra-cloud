@@ -67,3 +67,23 @@ variable "ami_owner_id" {
   type        = string
   description = "Account ID that owns the AMI"
 }
+
+# Database Configuration
+variable "db_name" {
+  description = "Name of the database to create"
+  type        = string
+  default     = "csye6225"
+}
+
+variable "db_username" {
+  description = "Master username for the database"
+  type        = string
+  default     = "csye6225"
+  sensitive   = true
+}
+
+variable "db_password" {
+  description = "Master password for the database"
+  type        = string
+  sensitive   = true
+}
