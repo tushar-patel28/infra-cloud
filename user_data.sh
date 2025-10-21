@@ -2,7 +2,7 @@
 set -e
 
 # Create environment file for the application
-cat > /opt/webapp/.env << 'ENVEOF'
+cat > /opt/csye6225/.env << 'ENVEOF'
 # Database Configuration
 DB_HOST=${db_host}
 DB_PORT=${db_port}
