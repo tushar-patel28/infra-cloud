@@ -19,8 +19,8 @@ APP_PORT=${app_port}
 ENVEOF
 
 # Set proper permissions
-chown csye6225:csye6225 /opt/webapp/.env
-chmod 600 /opt/webapp/.env
+chown csye6225:csye6225 /opt/csye6225/.env
+chmod 600 /opt/csye6225/.env
 
 # Restart the application service
 systemctl daemon-reload
