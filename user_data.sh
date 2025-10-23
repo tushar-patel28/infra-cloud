@@ -2,7 +2,7 @@
 set -e
 
 # Create environment file for the application
-cat > /opt/csye6225/.env << 'ENVEOF'
+cat > /opt/csye6225/.env << EOF
 # Database Configuration
 DB_HOST=${db_host}
 DB_PORT=${db_port}
@@ -16,7 +16,7 @@ AWS_REGION=${aws_region}
 
 # Application Configuration
 APP_PORT=${app_port}
-ENVEOF
+EOF
 
 # Set proper permissions
 chown csye6225:csye6225 /opt/csye6225/.env

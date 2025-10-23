@@ -1,6 +1,6 @@
 # EC2 Instance for Web Application
 resource "aws_instance" "web_app" {
-  ami                    = data.aws_ami.webapp.id
+  ami                    = var.ami_id != "" ? var.ami_id : data.aws_ami.webapp[0].id
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.public[0].id
   vpc_security_group_ids = [aws_security_group.application.id]
