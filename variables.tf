@@ -63,6 +63,12 @@ variable "application_port" {
   default     = 8080
 }
 
+variable "ami_id" {
+  description = "Specific AMI ID to use (leave empty to use latest)"
+  type        = string
+  default     = ""
+}
+
 variable "ami_owner_id" {
   type        = string
   description = "Account ID that owns the AMI"

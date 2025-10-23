@@ -119,12 +119,12 @@ output "ec2_instance_private_ip" {
 # AMI Information
 output "ami_id" {
   description = "AMI ID used for the EC2 instance"
-  value       = data.aws_ami.webapp.id
+  value       = var.ami_id != "" ? var.ami_id : data.aws_ami.webapp[0].id
 }
 
 output "ami_name" {
   description = "Name of the AMI used"
-  value       = data.aws_ami.webapp.name
+  value       = var.ami_id != "" ? var.ami_id : data.aws_ami.webapp[0].name
 }
 
 # Application Access Information
