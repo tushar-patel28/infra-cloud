@@ -20,7 +20,7 @@ resource "aws_instance" "web_app" {
     db_port     = aws_db_instance.main.port
     db_name     = var.db_name
     db_user     = var.db_username
-    db_password = var.db_password
+    db_password = random_password.db_password.result
     s3_bucket   = aws_s3_bucket.webapp_images.id
     aws_region  = var.aws_region
     app_port    = var.application_port

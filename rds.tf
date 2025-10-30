@@ -1,3 +1,10 @@
+# Generate random password for RDS
+resource "random_password" "db_password" {
+  length           = 16
+  special          = true
+  override_special = "!#$%&*()-_=+[]{}<>:?"
+}
+
 # RDS Subnet Group (uses private subnets)
 resource "aws_db_subnet_group" "main" {
   name       = "${var.vpc_name}-db-subnet-group"
@@ -14,14 +21,8 @@ resource "aws_db_subnet_group" "main" {
 # Custom RDS Parameter Group for PostgreSQL
 resource "aws_db_parameter_group" "postgres" {
   name        = "${var.vpc_name}-postgres-params"
-  family      = "postgres16" # Adjust based on your PostgreSQL version
+  family      = "postgres16"
   description = "Custom parameter group for PostgreSQL RDS instance"
-
-  # Add any custom parameters here if needed
-  # parameter {
-  #   name  = "log_connections"
-  #   value = "1"
-  # }
 
   tags = merge(
     local.common_tags,
@@ -35,14 +36,17 @@ resource "aws_db_parameter_group" "postgres" {
 resource "aws_db_instance" "main" {
   identifier        = "csye6225"
   engine            = "postgres"
-  engine_version    = "16.4"        # Adjust to match your local version
-  instance_class    = "db.t3.micro" # Cheapest option
+  engine_version    = "16.4"
+  instance_class    = "db.t3.micro"
   allocated_storage = 20
 
   # Database configuration
   db_name  = var.db_name
   username = var.db_username
-  password = var.db_password
+  password = random_password.db_password.result # Use random password
+
+  # Force password update immediately
+  apply_immediately = true
 
   # Network configuration
   db_subnet_group_name   = aws_db_subnet_group.main.name
@@ -58,14 +62,14 @@ resource "aws_db_instance" "main" {
   maintenance_window      = "mon:04:00-mon:05:00"
 
   # High availability
-  multi_az = false # No multi-AZ as per requirements
+  multi_az = false
 
   # Storage
   storage_type      = "gp2"
   storage_encrypted = true
 
   # Deletion protection
-  skip_final_snapshot       = true # Set to false in production
+  skip_final_snapshot       = true
   final_snapshot_identifier = "${var.vpc_name}-final-snapshot-${formatdate("YYYY-MM-DD-hhmm", timestamp())}"
   deletion_protection       = false
 

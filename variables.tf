@@ -87,9 +87,3 @@ variable "db_username" {
   default     = "csye6225"
   sensitive   = true
 }
-
-variable "db_password" {
-  description = "Master password for the database"
-  type        = string
-  sensitive   = true
-}
