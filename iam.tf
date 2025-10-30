@@ -55,10 +55,49 @@ resource "aws_iam_policy" "s3_access" {
   )
 }
 
-# Attach policy to role
+# IAM Policy for CloudWatch Agent
+resource "aws_iam_policy" "cloudwatch_agent" {
+  name        = "${var.vpc_name}-cloudwatch-agent-policy"
+  description = "Policy to allow EC2 instance to send logs and metrics to CloudWatch"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "cloudwatch:PutMetricData",
+          "ec2:DescribeVolumes",
+          "ec2:DescribeTags",
+          "logs:PutLogEvents",
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:DescribeLogStreams",
+          "logs:DescribeLogGroups"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+
+  tags = merge(
+    local.common_tags,
+    {
+      Name = "${var.vpc_name}-cloudwatch-agent-policy"
+    }
+  )
+}
+
+# Attach S3 policy to role
 resource "aws_iam_role_policy_attachment" "s3_access" {
   role       = aws_iam_role.ec2_s3_access.name
   policy_arn = aws_iam_policy.s3_access.arn
+}
+
+# Attach CloudWatch policy to role
+resource "aws_iam_role_policy_attachment" "cloudwatch_agent" {
+  role       = aws_iam_role.ec2_s3_access.name
+  policy_arn = aws_iam_policy.cloudwatch_agent.arn
 }
 
 # Instance Profile for EC2
