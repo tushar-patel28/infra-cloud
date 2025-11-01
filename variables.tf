@@ -87,3 +87,14 @@ variable "db_username" {
   default     = "csye6225"
   sensitive   = true
 }
+variable "domain_name" {
+  description = "Domain name for the application (e.g., dev.pateltushar.me or demo.pateltushar.me)"
+  type        = string
+}
+
+# Optional: SSL Certificate ARN for HTTPS (uncomment if needed)
+# variable "ssl_certificate_arn" {
+#   description = "ARN of the SSL certificate for HTTPS"
+#   type        = string
+#   default     = ""
+# }
