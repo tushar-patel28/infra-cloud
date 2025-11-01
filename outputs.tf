@@ -75,6 +75,16 @@ output "subnet_count" {
 }
 
 # Security Group Outputs
+output "load_balancer_security_group_id" {
+  description = "ID of the load balancer security group"
+  value       = aws_security_group.load_balancer.id
+}
+
+output "load_balancer_security_group_name" {
+  description = "Name of the load balancer security group"
+  value       = aws_security_group.load_balancer.name
+}
+
 output "application_security_group_id" {
   description = "ID of the application security group"
   value       = aws_security_group.application.id
@@ -96,25 +106,25 @@ output "database_security_group_name" {
 }
 
 # EC2 Instance Outputs
-output "ec2_instance_id" {
-  description = "ID of the EC2 instance"
-  value       = aws_instance.web_app.id
-}
+# output "ec2_instance_id" {
+#   description = "ID of the EC2 instance"
+#   value       = aws_instance.web_app.id
+# }
 
-output "ec2_instance_public_ip" {
-  description = "Public IP address of the EC2 instance"
-  value       = aws_instance.web_app.public_ip
-}
+# output "ec2_instance_public_ip" {
+#   description = "Public IP address of the EC2 instance"
+#   value       = aws_instance.web_app.public_ip
+# }
 
-output "ec2_instance_public_dns" {
-  description = "Public DNS name of the EC2 instance"
-  value       = aws_instance.web_app.public_dns
-}
+# output "ec2_instance_public_dns" {
+#   description = "Public DNS name of the EC2 instance"
+#   value       = aws_instance.web_app.public_dns
+# }
 
-output "ec2_instance_private_ip" {
-  description = "Private IP address of the EC2 instance"
-  value       = aws_instance.web_app.private_ip
-}
+# output "ec2_instance_private_ip" {
+#   description = "Private IP address of the EC2 instance"
+#   value       = aws_instance.web_app.private_ip
+# }
 
 # AMI Information
 output "ami_id" {
@@ -128,15 +138,15 @@ output "ami_name" {
 }
 
 # Application Access Information
-output "application_url" {
-  description = "URL to access the application"
-  value       = "http://${aws_instance.web_app.public_ip}:${var.application_port}"
-}
+# output "application_url" {
+#   description = "URL to access the application"
+#   value       = "http://${aws_instance.web_app.public_ip}:${var.application_port}"
+# }
 
-output "ssh_command" {
-  description = "SSH command to connect to the instance"
-  value       = "ssh -i ~/.ssh/${var.key_pair_name}.pem ubuntu@${aws_instance.web_app.public_ip}"
-}
+# output "ssh_command" {
+#   description = "SSH command to connect to the instance"
+#   value       = "ssh -i ~/.ssh/${var.key_pair_name}.pem ubuntu@${aws_instance.web_app.public_ip}"
+# }
 
 # RDS Outputs
 output "rds_endpoint" {
@@ -179,4 +189,73 @@ output "ec2_iam_role_name" {
 output "ec2_iam_role_arn" {
   description = "ARN of the IAM role attached to EC2"
   value       = aws_iam_role.ec2_s3_access.arn
+}
+
+# Load Balancer Outputs
+output "load_balancer_arn" {
+  description = "ARN of the Application Load Balancer"
+  value       = aws_lb.application.arn
+}
+
+output "load_balancer_dns_name" {
+  description = "DNS name of the Application Load Balancer"
+  value       = aws_lb.application.dns_name
+}
+
+output "load_balancer_zone_id" {
+  description = "Zone ID of the Application Load Balancer"
+  value       = aws_lb.application.zone_id
+}
+
+output "target_group_arn" {
+  description = "ARN of the target group"
+  value       = aws_lb_target_group.webapp.arn
+}
+
+# Route 53 Outputs
+output "domain_name" {
+  description = "Domain name for the application"
+  value       = var.domain_name
+}
+
+output "application_endpoint" {
+  description = "Full URL to access the application"
+  value       = "http://${var.domain_name}"
+}
+
+# Auto Scaling Group Outputs
+output "autoscaling_group_id" {
+  description = "ID of the Auto Scaling Group"
+  value       = aws_autoscaling_group.webapp.id
+}
+
+output "autoscaling_group_name" {
+  description = "Name of the Auto Scaling Group"
+  value       = aws_autoscaling_group.webapp.name
+}
+
+output "autoscaling_group_arn" {
+  description = "ARN of the Auto Scaling Group"
+  value       = aws_autoscaling_group.webapp.arn
+}
+
+output "launch_template_id" {
+  description = "ID of the Launch Template"
+  value       = aws_launch_template.webapp.id
+}
+
+output "launch_template_latest_version" {
+  description = "Latest version of the Launch Template"
+  value       = aws_launch_template.webapp.latest_version
+}
+
+# Auto Scaling Policy Outputs
+output "scale_up_policy_arn" {
+  description = "ARN of the scale up policy"
+  value       = aws_autoscaling_policy.scale_up.arn
+}
+
+output "scale_down_policy_arn" {
+  description = "ARN of the scale down policy"
+  value       = aws_autoscaling_policy.scale_down.arn
 }
