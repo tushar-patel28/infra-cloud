@@ -41,7 +41,7 @@ resource "aws_autoscaling_group" "webapp" {
   ]
 }
 
-# Scale Up Policy - CPU > 5%
+# Scale Up Policy - CPU > 8%
 resource "aws_autoscaling_policy" "scale_up" {
   name                   = "${var.vpc_name}-scale-up-policy"
   scaling_adjustment     = 1
@@ -50,7 +50,7 @@ resource "aws_autoscaling_policy" "scale_up" {
   autoscaling_group_name = aws_autoscaling_group.webapp.name
 }
 
-# CloudWatch Alarm - High CPU (> 5%)
+# CloudWatch Alarm - High CPU (> 8%)
 resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   alarm_name          = "${var.vpc_name}-high-cpu-alarm"
   comparison_operator = "GreaterThanThreshold"
@@ -59,7 +59,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   namespace           = "AWS/EC2"
   period              = 60
   statistic           = "Average"
-  threshold           = 5
+  threshold           = 8
   alarm_description   = "This metric monitors high CPU utilization"
   alarm_actions       = [aws_autoscaling_policy.scale_up.arn]
 
@@ -68,7 +68,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   }
 }
 
-# Scale Down Policy - CPU < 3%
+# Scale Down Policy - CPU < 5%
 resource "aws_autoscaling_policy" "scale_down" {
   name                   = "${var.vpc_name}-scale-down-policy"
   scaling_adjustment     = -1
@@ -77,7 +77,7 @@ resource "aws_autoscaling_policy" "scale_down" {
   autoscaling_group_name = aws_autoscaling_group.webapp.name
 }
 
-# CloudWatch Alarm - Low CPU (< 3%)
+# CloudWatch Alarm - Low CPU (< 5%)
 resource "aws_cloudwatch_metric_alarm" "cpu_low" {
   alarm_name          = "${var.vpc_name}-low-cpu-alarm"
   comparison_operator = "LessThanThreshold"
@@ -86,7 +86,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_low" {
   namespace           = "AWS/EC2"
   period              = 60
   statistic           = "Average"
-  threshold           = 3
+  threshold           = 5
   alarm_description   = "This metric monitors low CPU utilization"
   alarm_actions       = [aws_autoscaling_policy.scale_down.arn]
 
