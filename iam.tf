@@ -88,6 +88,32 @@ resource "aws_iam_policy" "cloudwatch_agent" {
   )
 }
 
+# IAM Policy for SNS Publish
+resource "aws_iam_policy" "sns_publish" {
+  name        = "${var.vpc_name}-sns-publish-policy"
+  description = "Policy to allow EC2 instance to publish messages to SNS topic"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "sns:Publish"
+        ]
+        Resource = aws_sns_topic.user_verification.arn
+      }
+    ]
+  })
+
+  tags = merge(
+    local.common_tags,
+    {
+      Name = "${var.vpc_name}-sns-publish-policy"
+    }
+  )
+}
+
 # Attach S3 policy to role
 resource "aws_iam_role_policy_attachment" "s3_access" {
   role       = aws_iam_role.ec2_s3_access.name
@@ -98,6 +124,12 @@ resource "aws_iam_role_policy_attachment" "s3_access" {
 resource "aws_iam_role_policy_attachment" "cloudwatch_agent" {
   role       = aws_iam_role.ec2_s3_access.name
   policy_arn = aws_iam_policy.cloudwatch_agent.arn
+}
+
+# Attach SNS policy to role
+resource "aws_iam_role_policy_attachment" "sns_publish" {
+  role       = aws_iam_role.ec2_s3_access.name
+  policy_arn = aws_iam_policy.sns_publish.arn
 }
 
 # Instance Profile for EC2
