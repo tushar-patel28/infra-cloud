@@ -127,9 +127,9 @@ resource "aws_lambda_function" "email_verification" {
 
   environment {
     variables = {
-      DYNAMODB_TABLE = aws_dynamodb_table.email_tracking.name
-      AWS_REGION     = var.aws_region
-      SENDER_EMAIL   = "noreply@${var.domain_name}"
+      DYNAMODB_TABLE   = aws_dynamodb_table.email_tracking.name
+      SENDER_EMAIL     = "noreply@em9982.pateltushar.me"
+      SENDGRID_API_KEY = var.sendgrid_api_key
     }
   }
 

@@ -32,14 +32,16 @@ resource "aws_launch_template" "webapp" {
 
   # User data to configure application with RDS and S3
   user_data = base64encode(templatefile("${path.module}/user_data.sh", {
-    db_host     = aws_db_instance.main.address
-    db_port     = aws_db_instance.main.port
-    db_name     = var.db_name
-    db_user     = var.db_username
-    db_password = random_password.db_password.result
-    s3_bucket   = aws_s3_bucket.webapp_images.id
-    aws_region  = var.aws_region
-    app_port    = var.application_port
+    db_host       = aws_db_instance.main.address
+    db_port       = aws_db_instance.main.port
+    db_name       = var.db_name
+    db_user       = var.db_username
+    db_password   = random_password.db_password.result
+    s3_bucket     = aws_s3_bucket.webapp_images.id
+    aws_region    = var.aws_region
+    app_port      = var.application_port
+    sns_topic_arn = aws_sns_topic.user_verification.arn
+    domain_name   = var.domain_name
   }))
 
   # Disable detailed monitoring to save costs

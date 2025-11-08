@@ -96,6 +96,12 @@ variable "domain_name" {
   type        = string
 }
 
+variable "sendgrid_api_key" {
+  description = "SendGrid API key for sending emails"
+  type        = string
+  sensitive   = true
+}
+
 # Optional: SSL Certificate ARN for HTTPS (uncomment if needed)
 # variable "ssl_certificate_arn" {
 #   description = "ARN of the SSL certificate for HTTPS"
