@@ -19,6 +19,10 @@ AWS_REGION=${aws_region}
 # Application Configuration
 APP_PORT=${app_port}
 HOST=0.0.0.0
+
+# SNS Configuration
+SNS_TOPIC_ARN=${sns_topic_arn}
+DOMAIN_NAME=${domain_name}
 EOF
 
 # Set proper permissions
