@@ -1,3 +1,7 @@
+variable "environment" {
+  description = "Environment name (dev or demo)"
+  type        = string
+}
 variable "aws_region" {
   description = "AWS region for resources"
   type        = string
