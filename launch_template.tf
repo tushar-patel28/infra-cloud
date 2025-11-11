@@ -18,7 +18,7 @@ resource "aws_launch_template" "webapp" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
-  # Root volume configuration
+  # Root volume configuration with KMS encryption
   block_device_mappings {
     device_name = "/dev/sda1"
 
@@ -27,21 +27,19 @@ resource "aws_launch_template" "webapp" {
       volume_type           = "gp2"
       delete_on_termination = true
       encrypted             = true
+      kms_key_id            = aws_kms_key.ec2.arn
     }
   }
 
   # User data to configure application with RDS and S3
   user_data = base64encode(templatefile("${path.module}/user_data.sh", {
-    db_host       = aws_db_instance.main.address
-    db_port       = aws_db_instance.main.port
-    db_name       = var.db_name
-    db_user       = var.db_username
-    db_password   = random_password.db_password.result
-    s3_bucket     = aws_s3_bucket.webapp_images.id
-    aws_region    = var.aws_region
-    app_port      = var.application_port
-    sns_topic_arn = aws_sns_topic.user_verification.arn
-    domain_name   = var.domain_name
+    aws_region          = var.aws_region
+    s3_bucket           = aws_s3_bucket.webapp_images.id
+    app_port            = var.application_port
+    sns_topic_arn       = aws_sns_topic.user_verification.arn
+    domain_name         = var.domain_name
+    db_secret_arn       = aws_secretsmanager_secret.db_password.arn
+    sendgrid_secret_arn = aws_secretsmanager_secret.sendgrid.arn
   }))
 
   # Disable detailed monitoring to save costs
@@ -70,8 +68,12 @@ resource "aws_launch_template" "webapp" {
     )
   }
 
-  # Ensure RDS is created before launch template
-  depends_on = [aws_db_instance.main]
+  # Ensure RDS and secrets are created before launch template
+  depends_on = [
+    aws_db_instance.main,
+    aws_secretsmanager_secret_version.db_password,
+    aws_secretsmanager_secret_version.sendgrid
+  ]
 
   tags = merge(
     local.common_tags,

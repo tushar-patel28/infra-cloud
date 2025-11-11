@@ -80,10 +80,16 @@ resource "aws_iam_policy" "lambda_policy" {
       {
         Effect = "Allow"
         Action = [
-          "ses:SendEmail",
-          "ses:SendRawEmail"
+          "secretsmanager:GetSecretValue"
         ]
-        Resource = "*"
+        Resource = aws_secretsmanager_secret.sendgrid.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "kms:Decrypt"
+        ]
+        Resource = aws_kms_key.secrets.arn
       }
     ]
   })
@@ -127,9 +133,9 @@ resource "aws_lambda_function" "email_verification" {
 
   environment {
     variables = {
-      DYNAMODB_TABLE   = aws_dynamodb_table.email_tracking.name
-      SENDER_EMAIL     = "noreply@em9982.pateltushar.me"
-      SENDGRID_API_KEY = var.sendgrid_api_key
+      DYNAMODB_TABLE      = aws_dynamodb_table.email_tracking.name
+      SENDER_EMAIL        = "noreply@em9982.pateltushar.me"
+      SENDGRID_SECRET_ARN = aws_secretsmanager_secret.sendgrid.arn
     }
   }
 

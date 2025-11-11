@@ -43,6 +43,15 @@ resource "aws_iam_policy" "s3_access" {
           aws_s3_bucket.webapp_images.arn,
           "${aws_s3_bucket.webapp_images.arn}/*"
         ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "kms:Decrypt",
+          "kms:Encrypt",
+          "kms:GenerateDataKey"
+        ]
+        Resource = aws_kms_key.s3.arn
       }
     ]
   })
@@ -114,6 +123,44 @@ resource "aws_iam_policy" "sns_publish" {
   )
 }
 
+# IAM Policy for Secrets Manager Access
+resource "aws_iam_policy" "secrets_manager_access" {
+  name        = "${var.vpc_name}-secrets-manager-policy"
+  description = "Policy to allow EC2 instance to retrieve secrets from Secrets Manager"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
+        ]
+        Resource = [
+          aws_secretsmanager_secret.db_password.arn,
+          aws_secretsmanager_secret.sendgrid.arn
+        ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "kms:Decrypt",
+          "kms:DescribeKey"
+        ]
+        Resource = aws_kms_key.secrets.arn
+      }
+    ]
+  })
+
+  tags = merge(
+    local.common_tags,
+    {
+      Name = "${var.vpc_name}-secrets-manager-policy"
+    }
+  )
+}
+
 # Attach S3 policy to role
 resource "aws_iam_role_policy_attachment" "s3_access" {
   role       = aws_iam_role.ec2_s3_access.name
@@ -130,6 +177,12 @@ resource "aws_iam_role_policy_attachment" "cloudwatch_agent" {
 resource "aws_iam_role_policy_attachment" "sns_publish" {
   role       = aws_iam_role.ec2_s3_access.name
   policy_arn = aws_iam_policy.sns_publish.arn
+}
+
+# Attach Secrets Manager policy to role
+resource "aws_iam_role_policy_attachment" "secrets_manager_access" {
+  role       = aws_iam_role.ec2_s3_access.name
+  policy_arn = aws_iam_policy.secrets_manager_access.arn
 }
 
 # Instance Profile for EC2

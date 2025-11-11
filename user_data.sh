@@ -3,14 +3,51 @@ set -e
 
 echo "=== Starting EC2 user data script ==="
 
+# Install jq if not present (needed for JSON parsing)
+if ! command -v jq &> /dev/null; then
+    echo "Installing jq..."
+    apt-get update -y
+    apt-get install -y jq
+    echo "jq installed successfully"
+fi
+
+# Fetch database credentials from Secrets Manager
+echo "Fetching database credentials from Secrets Manager..."
+DB_SECRET=$(aws secretsmanager get-secret-value \
+    --secret-id ${db_secret_arn} \
+    --region ${aws_region} \
+    --query SecretString \
+    --output text)
+
+# Parse JSON secrets
+DB_HOST=$(echo $DB_SECRET | jq -r '.host')
+DB_PORT=$(echo $DB_SECRET | jq -r '.port')
+DB_NAME=$(echo $DB_SECRET | jq -r '.dbname')
+DB_USER=$(echo $DB_SECRET | jq -r '.username')
+DB_PASSWORD=$(echo $DB_SECRET | jq -r '.password')
+
+echo "Database credentials retrieved successfully"
+
+# Fetch SendGrid API key from Secrets Manager
+echo "Fetching SendGrid API key from Secrets Manager..."
+SENDGRID_SECRET=$(aws secretsmanager get-secret-value \
+    --secret-id ${sendgrid_secret_arn} \
+    --region ${aws_region} \
+    --query SecretString \
+    --output text)
+
+SENDGRID_API_KEY=$(echo $SENDGRID_SECRET | jq -r '.api_key')
+
+echo "SendGrid API key retrieved successfully"
+
 # Create environment file for the application
 cat > /opt/csye6225/.env << EOF
 # Database Configuration
-DB_HOST=${db_host}
-DB_PORT=${db_port}
-DB_NAME=${db_name}
-DB_USER=${db_user}
-DB_PASSWORD=${db_password}
+DB_HOST=$DB_HOST
+DB_PORT=$DB_PORT
+DB_NAME=$DB_NAME
+DB_USER=$DB_USER
+DB_PASSWORD=$DB_PASSWORD
 
 # S3 Configuration
 S3_BUCKET_NAME=${s3_bucket}
@@ -23,6 +60,9 @@ HOST=0.0.0.0
 # SNS Configuration
 SNS_TOPIC_ARN=${sns_topic_arn}
 DOMAIN_NAME=${domain_name}
+
+# SendGrid Configuration
+SENDGRID_API_KEY=$SENDGRID_API_KEY
 EOF
 
 # Set proper permissions
