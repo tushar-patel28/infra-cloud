@@ -36,7 +36,7 @@ resource "aws_db_parameter_group" "postgres" {
 resource "aws_db_instance" "main" {
   identifier        = "csye6225"
   engine            = "postgres"
-  engine_version    = "16.4"
+  engine_version    = "16"
   instance_class    = "db.t3.micro"
   allocated_storage = 20
 
@@ -64,9 +64,10 @@ resource "aws_db_instance" "main" {
   # High availability
   multi_az = false
 
-  # Storage
+  # Storage with KMS encryption
   storage_type      = "gp2"
   storage_encrypted = true
+  kms_key_id        = aws_kms_key.rds.arn
 
   # Deletion protection
   skip_final_snapshot       = true
