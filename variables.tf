@@ -102,9 +102,8 @@ variable "sendgrid_api_key" {
   sensitive   = true
 }
 
-# Optional: SSL Certificate ARN for HTTPS (uncomment if needed)
-# variable "ssl_certificate_arn" {
-#   description = "ARN of the SSL certificate for HTTPS"
-#   type        = string
-#   default     = ""
-# }
+# SSL Certificate ARN for HTTPS
+variable "ssl_certificate_arn" {
+  description = "ARN of the SSL certificate for HTTPS"
+  type        = string
+}

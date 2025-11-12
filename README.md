@@ -16,3 +16,25 @@ terraform init
 
 terraform fmt -recursive
 terraform validate
+
+## SSL Certificate Configuration
+
+### DEV Environment
+- **Certificate Provider:** AWS Certificate Manager (ACM)
+- **Domain:** dev.pateltushar.me
+- **Validation Method:** DNS (Route 53)
+
+### DEMO Environment
+- **Certificate Provider:** Namecheap (PositiveSSL)
+- **Domain:** demo.pateltushar.me
+- **Validation Method:** DNS (Route 53)
+
+### Import Command for DEMO Certificate:
+```bash
+aws acm import-certificate \
+  --certificate fileb://demo_pateltushar_me.crt \
+  --private-key fileb://demo.pateltushar.me.key \
+  --certificate-chain fileb://demo_pateltushar_me.ca-bundle \
+  --region us-east-1 \
+  --profile demo
+```
