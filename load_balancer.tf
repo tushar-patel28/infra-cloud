@@ -73,23 +73,23 @@ resource "aws_lb_listener" "http" {
   )
 }
 
-# HTTPS Listener (Port 443) - Optional, uncomment if you add SSL certificate
-# resource "aws_lb_listener" "https" {
-#   load_balancer_arn = aws_lb.application.arn
-#   port              = 443
-#   protocol          = "HTTPS"
-#   ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
-#   certificate_arn   = var.ssl_certificate_arn
-#
-#   default_action {
-#     type             = "forward"
-#     target_group_arn = aws_lb_target_group.webapp.arn
-#   }
-#
-#   tags = merge(
-#     local.common_tags,
-#     {
-#       Name = "${var.vpc_name}-https-listener"
-#     }
-#   )
-# }
+# HTTPS Listener (Port 443)
+resource "aws_lb_listener" "https" {
+  load_balancer_arn = aws_lb.application.arn
+  port              = 443
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  certificate_arn   = var.ssl_certificate_arn
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.webapp.arn
+  }
+
+  tags = merge(
+    local.common_tags,
+    {
+      Name = "${var.vpc_name}-https-listener"
+    }
+  )
+}
