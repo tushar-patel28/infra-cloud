@@ -139,7 +139,7 @@ resource "aws_iam_policy" "secrets_manager_access" {
         ]
         Resource = [
           aws_secretsmanager_secret.db_password.arn,
-          data.aws_secretsmanager_secret.sendgrid.arn
+          aws_secretsmanager_secret.sendgrid.arn
         ]
       },
       {

@@ -26,12 +26,3 @@ data "aws_acm_certificate" "ssl_cert" {
   statuses    = ["ISSUED"]
   most_recent = true
 }
-
-# Data source to get SendGrid API key from Secrets Manager
-data "aws_secretsmanager_secret" "sendgrid" {
-  name = "${var.environment}-sendgrid-api-key"
-}
-
-data "aws_secretsmanager_secret_version" "sendgrid" {
-  secret_id = data.aws_secretsmanager_secret.sendgrid.id
-}

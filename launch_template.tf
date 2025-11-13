@@ -39,7 +39,7 @@ resource "aws_launch_template" "webapp" {
     sns_topic_arn       = aws_sns_topic.user_verification.arn
     domain_name         = var.domain_name
     db_secret_arn       = aws_secretsmanager_secret.db_password.arn
-    sendgrid_secret_arn = data.aws_secretsmanager_secret.sendgrid.arn
+    sendgrid_secret_arn = aws_secretsmanager_secret.sendgrid.arn
   }))
 
   # Disable detailed monitoring to save costs
@@ -72,7 +72,7 @@ resource "aws_launch_template" "webapp" {
   depends_on = [
     aws_db_instance.main,
     aws_secretsmanager_secret_version.db_password,
-    data.aws_secretsmanager_secret_version.sendgrid
+    aws_secretsmanager_secret_version.sendgrid
   ]
 
   tags = merge(
