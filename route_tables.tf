@@ -24,11 +24,18 @@ resource "aws_route_table" "private" {
   )
 }
 
-# Public Route (0.0.0.0/0 -> Internet Gateway)
+# Public Route (0.0.0.0/0 -> Internet Gateway) - IPv4
 resource "aws_route" "public_internet_access" {
   route_table_id         = aws_route_table.public.id
   destination_cidr_block = "0.0.0.0/0"
   gateway_id             = aws_internet_gateway.main.id
+}
+
+# Public Route (::/0 -> Internet Gateway) - IPv6
+resource "aws_route" "public_internet_access_ipv6" {
+  route_table_id              = aws_route_table.public.id
+  destination_ipv6_cidr_block = "::/0"
+  gateway_id                  = aws_internet_gateway.main.id
 }
 
 # Public Route Table Associations

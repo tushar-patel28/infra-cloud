@@ -38,3 +38,35 @@ aws acm import-certificate \
   --region us-east-1 \
   --profile demo
 ```
+## Avoiding Common Deployment Issues
+
+### ⚠️ CRITICAL: Always run verification after IAM changes
+
+If you modify IAM policies or Secrets Manager configuration:
+
+1. **Taint IAM policy:**
+```bash
+   terraform taint aws_iam_policy.secrets_manager_access
+```
+
+2. **Apply changes:**
+```bash
+   terraform apply -var-file="dev.tfvars"
+```
+
+3. **Force instance refresh:**
+```bash
+   aws autoscaling start-instance-refresh \
+     --auto-scaling-group-name csye6225-vpc-dev-webapp-asg \
+     --preferences MinHealthyPercentage=0 \
+     --profile dev
+```
+
+4. **Run verification script:**
+```bash
+   .\verify-deployment.ps1 -Profile dev -Domain dev.pateltushar.me
+```
+
+### Known Issue: "Access to KMS is not allowed"
+
+This happens when IAM permissions don't propagate to running instances. Always follow the 4-step process above when changing IAM policies.
