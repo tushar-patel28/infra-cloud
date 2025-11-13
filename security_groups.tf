@@ -73,22 +73,22 @@ resource "aws_security_group" "application" {
   vpc_id      = aws_vpc.main.id
 
   # SSH access from anywhere - IPv4
-  ingress {
-    description = "SSH from anywhere (IPv4)"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+  # ingress {
+  #   description = "SSH from anywhere (IPv4)"
+  #   from_port   = 22
+  #   to_port     = 22
+  #   protocol    = "tcp"
+  #   cidr_blocks = ["0.0.0.0/0"]
+  # }
 
   # SSH access from anywhere - IPv6
-  ingress {
-    description      = "SSH from anywhere (IPv6)"
-    from_port        = 22
-    to_port          = 22
-    protocol         = "tcp"
-    ipv6_cidr_blocks = ["::/0"]
-  }
+  # ingress {
+  #   description      = "SSH from anywhere (IPv6)"
+  #   from_port        = 22
+  #   to_port          = 22
+  #   protocol         = "tcp"
+  #   ipv6_cidr_blocks = ["::/0"]
+  # }
 
   # Application port access ONLY from Load Balancer
   ingress {
