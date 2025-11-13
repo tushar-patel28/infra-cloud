@@ -25,25 +25,25 @@ resource "aws_secretsmanager_secret_version" "db_password" {
   })
 }
 
-# Note: SendGrid API key secret is now managed manually outside Terraform
-# This prevents the API key from being stored in tfvars or code
-# 
-# To create the secret manually (one-time setup):
-# 
-# For DEV:
-# aws secretsmanager create-secret \
-#   --name dev-sendgrid-api-key \
-#   --description "SendGrid API key for email service" \
-#   --secret-string '{"api_key":"YOUR_SENDGRID_API_KEY"}' \
-#   --kms-key-id $(aws kms describe-key --key-id alias/dev-secrets-key --profile dev --query 'KeyMetadata.KeyId' --output text) \
-#   --region us-east-1 \
-#   --profile dev
-#
-# For DEMO:
-# aws secretsmanager create-secret \
-#   --name demo-sendgrid-api-key \
-#   --description "SendGrid API key for email service" \
-#   --secret-string '{"api_key":"YOUR_SENDGRID_API_KEY"}' \
-#   --kms-key-id $(aws kms describe-key --key-id alias/demo-secrets-key --profile demo --query 'KeyMetadata.KeyId' --output text) \
-#   --region us-east-1 \
-#   --profile demo
+# Secret for SendGrid API Key
+resource "aws_secretsmanager_secret" "sendgrid" {
+  name                    = "${var.environment}-sendgrid-api-key"
+  description             = "SendGrid API key for email service"
+  kms_key_id              = aws_kms_key.secrets.id
+  recovery_window_in_days = 0 # Immediate deletion for dev/demo purposes
+
+  tags = merge(
+    local.common_tags,
+    {
+      Name    = "${var.vpc_name}-sendgrid-secret"
+      Purpose = "Email Service Credentials"
+    }
+  )
+}
+
+resource "aws_secretsmanager_secret_version" "sendgrid" {
+  secret_id = aws_secretsmanager_secret.sendgrid.id
+  secret_string = jsonencode({
+    api_key = var.sendgrid_api_key
+  })
+}

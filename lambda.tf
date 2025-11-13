@@ -82,7 +82,7 @@ resource "aws_iam_policy" "lambda_policy" {
         Action = [
           "secretsmanager:GetSecretValue"
         ]
-        Resource = data.aws_secretsmanager_secret.sendgrid.arn
+        Resource = aws_secretsmanager_secret.sendgrid.arn
       },
       {
         Effect = "Allow"
@@ -135,7 +135,7 @@ resource "aws_lambda_function" "email_verification" {
     variables = {
       DYNAMODB_TABLE      = aws_dynamodb_table.email_tracking.name
       SENDER_EMAIL        = "noreply@em9982.pateltushar.me"
-      SENDGRID_SECRET_ARN = data.aws_secretsmanager_secret.sendgrid.arn
+      SENDGRID_SECRET_ARN = aws_secretsmanager_secret.sendgrid.arn
     }
   }
 

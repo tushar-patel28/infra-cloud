@@ -96,3 +96,9 @@ variable "domain_name" {
   description = "Domain name for the application (e.g., dev.pateltushar.me or demo.pateltushar.me)"
   type        = string
 }
+
+variable "sendgrid_api_key" {
+  description = "SendGrid API key for email service"
+  type        = string
+  sensitive   = true
+}
