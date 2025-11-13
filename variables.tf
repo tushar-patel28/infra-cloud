@@ -91,19 +91,8 @@ variable "db_username" {
   default     = "csye6225"
   sensitive   = true
 }
+
 variable "domain_name" {
   description = "Domain name for the application (e.g., dev.pateltushar.me or demo.pateltushar.me)"
-  type        = string
-}
-
-variable "sendgrid_api_key" {
-  description = "SendGrid API key for sending emails"
-  type        = string
-  sensitive   = true
-}
-
-# SSL Certificate ARN for HTTPS
-variable "ssl_certificate_arn" {
-  description = "ARN of the SSL certificate for HTTPS"
   type        = string
 }
