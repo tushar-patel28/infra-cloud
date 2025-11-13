@@ -19,3 +19,19 @@ data "aws_ami" "webapp" {
     values = ["available"]
   }
 }
+
+# Data source to find SSL certificate by domain name
+data "aws_acm_certificate" "ssl_cert" {
+  domain      = var.domain_name
+  statuses    = ["ISSUED"]
+  most_recent = true
+}
+
+# Data source to get SendGrid API key from Secrets Manager
+data "aws_secretsmanager_secret" "sendgrid" {
+  name = "${var.environment}-sendgrid-api-key"
+}
+
+data "aws_secretsmanager_secret_version" "sendgrid" {
+  secret_id = data.aws_secretsmanager_secret.sendgrid.id
+}
