@@ -5,6 +5,7 @@ resource "aws_lb" "application" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.load_balancer.id]
   subnets            = aws_subnet.public[*].id
+  ip_address_type    = "dualstack"
 
   enable_deletion_protection       = false
   enable_http2                     = true
