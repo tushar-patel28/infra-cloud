@@ -81,12 +81,6 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
 
 echo "CloudWatch Agent started"
 
-# Restart the application service
-echo "Starting application service..."
-systemctl daemon-reload
-systemctl restart csye6225-webapp.service
-systemctl enable csye6225-webapp.service
-
 # Verify services are running
 echo "Verifying services..."
 systemctl status amazon-cloudwatch-agent.service --no-pager || true
